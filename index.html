@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מסע בש״ס — מעקב לימוד דף יומי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #f8f5ef;
+      --bg-elevated: rgba(255, 253, 249, 0.94);
+      --bg-card: #fffdf9;
+      --bg-subtle: #f1ece2;
+      --text-primary: #1b2230;
+      --text-secondary: #546075;
+      --text-muted: #7c879b;
+      --border-subtle: rgba(27, 34, 48, 0.09);
+      --border-strong: rgba(27, 34, 48, 0.16);
+
+      --accent-gold: #c97a16;
+      --accent-gold-soft: rgba(201, 122, 22, 0.13);
+      --accent-gold-border: rgba(201, 122, 22, 0.45);
+
+      --done-bg: linear-gradient(145deg, #e7f7ef 0%, #d4f1e3 100%);
+      --done-border: rgba(16, 145, 92, 0.34);
+      --done-text: #0d6b43;
+      --done-badge: #10915c;
+
+      --progress-bg: linear-gradient(145deg, #fff4e3 0%, #fde4be 100%);
+      --progress-border: rgba(217, 119, 6, 0.52);
+      --progress-text: #8c4a03;
+      --progress-badge: #d97706;
+
+      --shadow-sm: 0 2px 8px rgba(27, 34, 48, 0.04), 0 1px 2px rgba(27, 34, 48, 0.03);
+      --shadow-md: 0 10px 28px -6px rgba(27, 34, 48, 0.08), 0 4px 12px -4px rgba(27, 34, 48, 0.04);
+      --shadow-lg: 0 22px 48px -10px rgba(27, 34, 48, 0.18), 0 8px 20px -6px rgba(27, 34, 48, 0.08);
+      --glow-gold: 0 0 0 2.5px rgba(217, 119, 6, 0.18), 0 6px 16px rgba(217, 119, 6, 0.15);
+
+      --font-sans: 'Heebo', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Frank Ruhl Libre', Georgia, serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+      /* 25% smaller tile geometry */
+      --tile-min-h: 51px;
+      --tile-gap: 7px;
+      --tile-radius: 11px;
+      --tile-hebrew-size: 0.98rem;
+      --tile-num-size: 0.58rem;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f131b;
+      --bg-elevated: rgba(21, 27, 39, 0.92);
+      --bg-card: #161d2b;
+      --bg-subtle: #1e273a;
+      --text-primary: #f1f5fb;
+      --text-secondary: #a8b4c9;
+      --text-muted: #75829a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --accent-gold: #f0a538;
+      --accent-gold-soft: rgba(240, 165, 56, 0.14);
+      --accent-gold-border: rgba(240, 165, 56, 0.45);
+
+      --done-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.19) 0%, rgba(5, 150, 105, 0.13) 100%);
+      --done-border: rgba(52, 211, 153, 0.36);
+      --done-text: #6ee7b7;
+      --done-badge: #10b981;
+
+      --progress-bg: linear-gradient(145deg, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.14) 100%);
+      --progress-border: rgba(251, 191, 36, 0.5);
+      --progress-text: #fcd34d;
+      --progress-badge: #f59e0b;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 22px 48px -10px rgba(0, 0, 0, 0.65);
+      --glow-gold: 0 0 0 2.5px rgba(245, 158, 11, 0.22), 0 6px 20px rgba(245, 158, 11, 0.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-stretch: normal;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(217, 119, 6, 0.07), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(16, 145, 92, 0.06), transparent 38%),
+        var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Balanced Workspace Shell */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Two-Row Top Header Card */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Row 1: Masechet drawer button (right) + Centered Brand Title */
+    .top-row-brand {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-row-brand-right {
+      justify-self: start;
+    }
+
+    .brand-center {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d97706 0%, #9a4a05 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px -2px rgba(180, 95, 10, 0.38);
+      flex-shrink: 0;
+    }
+
+    .brand-title-text {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.24rem;
+      font-stretch: normal;
+      letter-spacing: normal;
+      color: var(--text-primary);
+    }
+
+    /* Row 2: Journey button (right) + Options button (left) */
+    .top-row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-stretch: normal;
+      letter-spacing: normal;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-gold-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px -2px rgba(180, 83, 9, 0.42);
+    }
+
+    .btn-primary:hover {
+      border-color: transparent;
+    }
+
+    .btn-journey {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold-border);
+      font-weight: 700;
+    }
+
+    .btn-success-soft {
+      background: var(--done-bg);
+      color: var(--done-text);
+      border-color: var(--done-border);
+    }
+
+    .btn-danger-soft {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+
+    [data-theme="dark"] .btn-danger-soft {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.28);
+    }
+
+    /* Main Masechet Sheet Card */
+    .masechet-sheet {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: sheetEnter 0.28s var(--ease-out);
+    }
+
+    @keyframes sheetEnter {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Masechet Header */
+    .sheet-header {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sheet-title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sheet-seder {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.26rem, 2.2vw, 1.58rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .sheet-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Two-Row Legend & Instructions Box */
+    .legend-guide-box {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-row-states {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+
+    .swatch.done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .swatch.progress {
+      background: var(--progress-bg);
+      border-color: var(--progress-border);
+    }
+
+    .legend-row-instructions {
+      padding-top: 5px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Dedicated Scrollable Daf Grid Window (~6 rows visible) */
+    .daf-scroll-window {
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 4px 2px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+      max-height: calc(6 * var(--tile-min-h) + 5 * var(--tile-gap) + 14px);
+    }
+
+    .daf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: var(--tile-gap);
+    }
+
+    @media (min-width: 700px) {
+      .daf-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      }
+    }
+
+    .daf-tile {
+      position: relative;
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: var(--tile-radius);
+      padding: 6px 4px 5px;
+      min-height: var(--tile-min-h);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform 0.22s var(--ease-spring),
+        box-shadow 0.22s var(--ease-out),
+        border-color 0.2s var(--ease-out),
+        background 0.22s var(--ease-out),
+        color 0.2s var(--ease-out);
+    }
+
+    .daf-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .daf-tile:active,
+    .daf-tile.pressing {
+      transform: scale(0.93);
+    }
+
+    .daf-tile.pop-anim {
+      animation: tilePop 0.32s var(--ease-spring);
+    }
+
+    @keyframes tilePop {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .daf-hebrew {
+      font-family: var(--font-serif);
+      font-size: var(--tile-hebrew-size);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .daf-num {
+      font-size: var(--tile-num-size);
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .daf-tile.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
+    }
+
+    .daf-tile.is-done .daf-num {
+      color: var(--done-text);
+      opacity: 0.78;
+    }
+
+    .daf-status-icon {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.18s var(--ease-out), transform 0.25s var(--ease-spring);
+    }
+
+    .daf-tile.is-done .daf-status-icon {
+      background: var(--done-badge);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .daf-tile.is-progress {
+      background: var(--progress-bg);
+      border-color: var(--progress-border);
+      color: var(--progress-text);
+      box-shadow: var(--glow-gold);
+      animation: breatheGold 2.6s ease-in-out infinite;
+    }
+
+    .daf-tile.is-progress .daf-num {
+      color: var(--progress-text);
+      opacity: 0.85;
+    }
+
+    .daf-tile.is-progress .daf-status-icon {
+      background: var(--progress-badge);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes breatheGold {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15), 0 4px 12px rgba(217, 119, 6, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.24), 0 8px 20px rgba(217, 119, 6, 0.24);
+      }
+    }
+
+    .daf-tile.is-next-target:not(.is-done):not(.is-progress) {
+      border-style: dashed;
+      border-color: var(--accent-gold-border);
+    }
+
+    /* Footer Navigation */
+    .sheet-footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Side Drawer (Masechet Search & Navigation + Current Spot) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 14, 22, 0.42);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-out);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      width: min(360px, 88vw);
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateX(100%);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+    }
+
+    .icon-close {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.18s var(--ease-spring), background-color 0.18s;
+    }
+
+    .icon-close:hover {
+      transform: scale(1.05);
+      background: var(--border-subtle);
+    }
+
+    .drawer-spot-box {
+      background: linear-gradient(155deg, var(--accent-gold-soft), transparent 70%), var(--bg-subtle);
+      border: 1px solid var(--accent-gold-border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-spot-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .drawer-spot-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .drawer-spot-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-gold);
+      background: var(--bg-card);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.85rem;
+    }
+
+    .seder-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .seder-pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .seder-pill.active {
+      background: var(--text-primary);
+      color: var(--bg-card);
+    }
+
+    .drawer-masechet-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-inline-end: 2px;
+    }
+
+    .drawer-masechet-item {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      padding: 8px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: right;
+      transition: border-color 0.18s, background-color 0.18s, transform 0.18s var(--ease-spring);
+    }
+
+    .drawer-masechet-item:hover {
+      transform: translateX(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .drawer-masechet-item.active {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+    }
+
+    .drawer-masechet-item.completed:not(.active) {
+      border-color: var(--done-border);
+      background: var(--done-bg);
+      color: var(--done-text);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .chip-dot.partial { background: var(--accent-gold); }
+    .chip-dot.done { background: var(--done-badge); }
+
+    .item-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Options Popover Menu */
+    .options-menu {
+      position: fixed;
+      z-index: 105;
+      width: 244px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      animation: menuPop 0.18s var(--ease-spring);
+    }
+
+    .options-menu.open {
+      display: block;
+    }
+
+    .options-sep {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 4px 6px;
+    }
+
+    /* Context Action Menu (Long Press / Right Click on Daf) */
+    .context-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 14, 22, 0.24);
+      backdrop-filter: blur(2px);
+      display: none;
+    }
+
+    .context-backdrop.open {
+      display: block;
+    }
+
+    .context-menu {
+      position: fixed;
+      z-index: 100;
+      width: 252px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      animation: menuPop 0.2s var(--ease-spring);
+    }
+
+    .context-menu.open {
+      display: block;
+    }
+
+    @keyframes menuPop {
+      from { opacity: 0; transform: scale(0.94) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .context-header {
+      padding: 7px 12px 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 4px;
+    }
+
+    .menu-action-btn {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: right;
+      transition: background-color 0.15s;
+    }
+
+    .menu-action-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .menu-action-btn.gold { color: var(--accent-gold); }
+    .menu-action-btn.green { color: var(--done-text); }
+    .menu-action-btn.danger { color: #dc2626; }
+    [data-theme="dark"] .menu-action-btn.danger { color: #fca5a5; }
+
+    /* Modals (Stats Popup & Celebration) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 15, 24, 0.54);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-lg);
+      animation: modalScale 0.3s var(--ease-spring);
+    }
+
+    @keyframes modalScale {
+      from { opacity: 0; transform: scale(0.93) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .stats-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .stats-modal-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+    }
+
+    .stats-popup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .stats-popup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .popup-stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 12px 13px;
+    }
+
+    .popup-stat-box.spot {
+      background: linear-gradient(155deg, var(--accent-gold-soft), transparent 70%), var(--bg-subtle);
+      border-color: var(--accent-gold-border);
+    }
+
+    .popup-stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .popup-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .popup-stat-val.serif {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+    }
+
+    .popup-stat-sub {
+      margin-top: 3px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d97706 0%, #10915c 100%);
+      transition: width 0.5s var(--ease-out);
+    }
+
+    .jump-link {
+      appearance: none;
+      border: none;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .celebration-center {
+      text-align: center;
+    }
+
+    .celebration-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f59e0b 0%, #10b981 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      box-shadow: 0 10px 22px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .celebration-center h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+    }
+
+    .celebration-center p {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      pointer-events: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 140;
+      background: var(--text-primary);
+      color: var(--bg-card);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-out), transform 0.3s var(--ease-spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="workspace">
+    <!-- Two-Row Top Header Card -->
+    <header class="top-bar">
+      <div class="top-row-brand">
+        <div class="top-row-brand-right">
+          <button id="openDrawerBtn" class="btn" type="button" title="חיפוש וניווט בין מסכתות">
+            <span>☰</span> <span>מסכתות</span>
+          </button>
+        </div>
+
+        <div class="brand-center">
+          <span class="brand-badge" aria-hidden="true">ש״ס</span>
+          <span class="brand-title-text">מסע בש״ס</span>
+        </div>
+
+        <div aria-hidden="true"></div>
+      </div>
+
+      <div class="top-row-actions">
+        <button id="openJourneyBtn" class="btn btn-journey" type="button" title="המצב שלי במסע וסטטיסטיקות">
+          <span>🧭</span> <span>המצב שלי במסע</span>
+        </button>
+        <button id="openOptionsBtn" class="btn" type="button" title="אפשרויות נוספות">
+          <span>⚙</span> <span>אפשרויות</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Masechet Sheet -->
+    <main id="masechetSheet" class="masechet-sheet">
+      <div class="sheet-header">
+        <div class="sheet-title-group">
+          <span id="sheetSeder" class="sheet-seder">סדר זרעים</span>
+          <h1 id="sheetTitle" class="sheet-title">מסכת ברכות</h1>
+          <span id="sheetMeta" class="sheet-meta tabular">ב׳–ס״ד • 63 דפים</span>
+        </div>
+
+        <button id="toggleWholeMasechetBtn" class="btn btn-success-soft" type="button">
+          <span>✓</span> <span>סמן מסכת שלמה</span>
+        </button>
+      </div>
+
+      <!-- Two-Row Legend & Instructions -->
+      <div class="legend-guide-box">
+        <div class="legend-row-states">
+          <span class="legend-pill"><span class="swatch"></span> טרם נלמד</span>
+          <span class="legend-pill"><span class="swatch progress"></span> באמצע לימוד</span>
+          <span class="legend-pill"><span class="swatch done"></span> נלמד</span>
+        </div>
+        <div class="legend-row-instructions">
+          לחיצה: נלמד / ביטול סימון • לחיצה ארוכה או קליק ימני: ״באמצע לימוד״ או ״סמן עד לכאן״
+        </div>
+      </div>
+
+      <div id="dafScrollWindow" class="daf-scroll-window">
+        <div id="dafGrid" class="daf-grid" role="group" aria-label="דפי המסכת"></div>
+      </div>
+
+      <div class="sheet-footer">
+        <button id="prevMasechetBtn" class="btn" type="button">→ קודמת</button>
+        <span id="footerProgressText" class="tabular">0 / 63 נלמדו</span>
+        <button id="nextMasechetBtn" class="btn btn-primary" type="button">הבאה ←</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Side Drawer: Current Spot + Search + Sedarim + Masechtot -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="חיפוש ובחירת מסכת">
+    <div class="drawer-head">
+      <h2>חיפוש ומסכתות</h2>
+      <button id="closeDrawerBtn" class="icon-close" type="button" aria-label="סגור תפריט">✕</button>
+    </div>
+
+    <div class="drawer-spot-box">
+      <div>
+        <div class="drawer-spot-label">המיקום שלי כעת</div>
+        <div id="drawerSpotTitle" class="drawer-spot-title">מסכת ברכות • דף ב׳</div>
+        <div id="drawerSpotSub" class="drawer-spot-sub">מוכן להתחלה</div>
+      </div>
+      <button id="drawerJumpBtn" class="jump-link" type="button">קפוץ למיקום</button>
+    </div>
+
+    <div class="search-box">
+      <input id="masechetSearch" type="search" placeholder="חפש מסכת (למשל: חולין)..." aria-label="חיפוש מסכת" />
+      <span class="search-icon" aria-hidden="true">🔍</span>
+    </div>
+
+    <div id="sederPills" class="seder-pills" role="tablist" aria-label="סינון לפי סדר"></div>
+
+    <div id="drawerMasechetList" class="drawer-masechet-list" role="list"></div>
+  </aside>
+
+  <!-- Options Popover -->
+  <div id="optionsMenu" class="options-menu" role="menu" aria-label="אפשרויות">
+    <button id="optMarkUpToMasechet" class="menu-action-btn" type="button" role="menuitem">
+      <span>⏭</span> <span>סמן עד מסכת זו</span>
+    </button>
+    <button id="optToggleTheme" class="menu-action-btn" type="button" role="menuitem">
+      <span id="optThemeIcon">🌙</span> <span id="optThemeLabel">מצב לילה</span>
+    </button>
+    <div class="options-sep"></div>
+    <button id="optExport" class="menu-action-btn" type="button" role="menuitem">
+      <span>⬇</span> <span>ייצוא גיבוי (JSON)</span>
+    </button>
+    <button id="optImport" class="menu-action-btn" type="button" role="menuitem">
+      <span>⬆</span> <span>ייבוא גיבוי</span>
+    </button>
+    <input id="importFileInput" type="file" accept=".json,application/json" class="sr-only" />
+    <div class="options-sep"></div>
+    <button id="optReset" class="menu-action-btn danger" type="button" role="menuitem">
+      <span>↺</span> <span>איפוס כל ההתקדמות</span>
+    </button>
+  </div>
+
+  <!-- Long-press / Right-click Daf Context Menu -->
+  <div id="contextBackdrop" class="context-backdrop"></div>
+  <div id="contextMenu" class="context-menu" role="menu" aria-label="פעולות על הדף">
+    <div id="contextHeader" class="context-header">דף</div>
+    <button id="ctxToggleProgress" class="menu-action-btn gold" type="button" role="menuitem">
+      <span>📖</span> <span id="ctxProgressLabel">סמן כ״באמצע לימוד״</span>
+    </button>
+    <button id="ctxToggleDone" class="menu-action-btn green" type="button" role="menuitem">
+      <span>✓</span> <span id="ctxDoneLabel">סמן כ״נלמד״</span>
+    </button>
+    <button id="ctxMarkUpToHere" class="menu-action-btn" type="button" role="menuitem">
+      <span>⚡</span> <span>סמן עד לכאן כנלמד</span>
+    </button>
+  </div>
+
+  <!-- Journey / Stats Modal -->
+  <div id="journeyModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="journeyModalTitle">
+    <div class="modal-card">
+      <div class="stats-modal-head">
+        <h2 id="journeyModalTitle">🧭 המצב שלי במסע</h2>
+        <button id="closeJourneyBtn" class="icon-close" type="button" aria-label="סגור חלון">✕</button>
+      </div>
+
+      <div class="stats-popup-grid">
+        <div class="popup-stat-box spot">
+          <div class="popup-stat-label">
+            <span>המיקום שלי כעת</span>
+            <button id="modalJumpBtn" class="jump-link" type="button">קפוץ למיקום</button>
+          </div>
+          <div id="modalSpotTitle" class="popup-stat-val serif">מסכת ברכות • דף ב׳</div>
+          <div id="modalSpotSub" class="popup-stat-sub">מוכן להתחלה</div>
+        </div>
+
+        <div class="popup-stat-box">
+          <div class="popup-stat-label">
+            <span>המסכת הנוכחית</span>
+            <span id="modalMasechetPct" class="tabular">0%</span>
+          </div>
+          <div id="modalMasechetCounts" class="popup-stat-val tabular">0 / 63</div>
+          <div id="modalMasechetRem" class="popup-stat-sub">נותרו 63 דפים במסכת</div>
+          <div class="progress-track"><div id="modalMasechetBar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="popup-stat-box">
+          <div class="popup-stat-label">
+            <span>כל הש״ס הבבלי</span>
+            <span id="modalShasPct" class="tabular">0%</span>
+          </div>
+          <div id="modalShasCounts" class="popup-stat-val tabular">0 / 2,711</div>
+          <div id="modalShasRem" class="popup-stat-sub">נותרו 2,711 דפים • 0/40 מסכתות</div>
+          <div class="progress-track"><div id="modalShasBar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="popup-stat-box">
+          <div class="popup-stat-label">
+            <span>קצב והתמדה</span>
+            <span id="modalStreak" class="tabular">🔥 0 ימים</span>
+          </div>
+          <div id="modalWeekly" class="popup-stat-val tabular">0 דפים השבוע</div>
+          <div id="modalMonthly" class="popup-stat-sub">0 דפים ב-30 הימים האחרונים</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="dismissJourneyBtn" class="btn btn-primary" type="button">המשך ללימוד</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Modal -->
+  <div id="celebrationModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+    <div class="modal-card celebration-center">
+      <div class="celebration-badge" aria-hidden="true">✦</div>
+      <h2 id="celebrationTitle">הדרן עלך מסכת!</h2>
+      <p id="celebrationDesc">סיימת בהצלחה את כל דפי המסכת.</p>
+      <div class="modal-actions">
+        <button id="goToNextMasechetModalBtn" class="btn btn-primary" type="button">עבור למסכת הבאה ←</button>
+        <button id="closeCelebrationBtn" class="btn" type="button">הישאר כאן</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MASECHTOT = [
+      { id: 'berakhot', name: 'ברכות', seder: 'זרעים', pages: 63 },
+      { id: 'shabbat', name: 'שבת', seder: 'מועד', pages: 156 },
+      { id: 'eruvin', name: 'עירובין', seder: 'מועד', pages: 104 },
+      { id: 'pesachim', name: 'פסחים', seder: 'מועד', pages: 120 },
+      { id: 'shekalim', name: 'שקלים', seder: 'מועד', pages: 21 },
+      { id: 'rosh-hashanah', name: 'ראש השנה', seder: 'מועד', pages: 34 },
+      { id: 'yoma', name: 'יומא', seder: 'מועד', pages: 87 },
+      { id: 'sukkah', name: 'סוכה', seder: 'מועד', pages: 55 },
+      { id: 'beitzah', name: 'ביצה', seder: 'מועד', pages: 39 },
+      { id: 'taanit', name: 'תענית', seder: 'מועד', pages: 30 },
+      { id: 'megillah', name: 'מגילה', seder: 'מועד', pages: 31 },
+      { id: 'moed-katan', name: 'מועד קטן', seder: 'מועד', pages: 28 },
+      { id: 'chagigah', name: 'חגיגה', seder: 'מועד', pages: 26 },
+      { id: 'yevamot', name: 'יבמות', seder: 'נשים', pages: 121 },
+      { id: 'ketubot', name: 'כתובות', seder: 'נשים', pages: 111 },
+      { id: 'nedarim', name: 'נדרים', seder: 'נשים', pages: 90 },
+      { id: 'nazir', name: 'נזיר', seder: 'נשים', pages: 65 },
+      { id: 'sotah', name: 'סוטה', seder: 'נשים', pages: 48 },
+      { id: 'gittin', name: 'גיטין', seder: 'נשים', pages: 89 },
+      { id: 'kiddushin', name: 'קידושין', seder: 'נשים', pages: 81 },
+      { id: 'bava-kamma', name: 'בבא קמא', seder: 'נזיקין', pages: 118 },
+      { id: 'bava-metzia', name: 'בבא מציעא', seder: 'נזיקין', pages: 118 },
+      { id: 'bava-batra', name: 'בבא בתרא', seder: 'נזיקין', pages: 175 },
+      { id: 'sanhedrin', name: 'סנהדרין', seder: 'נזיקין', pages: 112 },
+      { id: 'makkot', name: 'מכות', seder: 'נזיקין', pages: 23 },
+      { id: 'shevuot', name: 'שבועות', seder: 'נזיקין', pages: 48 },
+      { id: 'avodah-zarah', name: 'עבודה זרה', seder: 'נזיקין', pages: 75 },
+      { id: 'horayot', name: 'הוריות', seder: 'נזיקין', pages: 13 },
+      { id: 'zevachim', name: 'זבחים', seder: 'קדשים', pages: 119 },
+      { id: 'menachot', name: 'מנחות', seder: 'קדשים', pages: 109 },
+      { id: 'chullin', name: 'חולין', seder: 'קדשים', pages: 141 },
+      { id: 'bechorot', name: 'בכורות', seder: 'קדשים', pages: 60 },
+      { id: 'arakhin', name: 'ערכין', seder: 'קדשים', pages: 33 },
+      { id: 'temurah', name: 'תמורה', seder: 'קדשים', pages: 33 },
+      { id: 'keritot', name: 'כריתות', seder: 'קדשים', pages: 27 },
+      { id: 'meilah', name: 'מעילה', seder: 'קדשים', pages: 21 },
+      { id: 'kinnim', name: 'קינים', seder: 'קדשים', pages: 4, start: 22 },
+      { id: 'tamid', name: 'תמיד', seder: 'קדשים', pages: 9, start: 25 },
+      { id: 'middot', name: 'מידות', seder: 'קדשים', pages: 4, start: 34 },
+      { id: 'niddah', name: 'נידה', seder: 'טהרות', pages: 72 }
+    ];
+
+    const SEDARIM = ['הכל', 'זרעים', 'מועד', 'נשים', 'נזיקין', 'קדשים', 'טהרות'];
+    // דפים המפוצלים בין שתי מסכתות: [מסכת, מיקום הדף בה]. נספרים בש״ס רק כשנלמדו בשתיהן
+    const SHARED_DAPIM = [
+      [['meilah', 21], ['kinnim', 1]],  // דף כ״ב
+      [['kinnim', 4], ['tamid', 1]]     // דף כ״ה
+    ];
+    const TOTAL_SHAS_PAGES = MASECHTOT.reduce((sum, m) => sum + m.pages, 0) - SHARED_DAPIM.length;
+    const STORAGE_KEY = 'meseh_bashas_state_v1';
+    const THEME_KEY = 'meseh_bashas_theme_v1';
+
+    function dafIndexToHebrew(dafIndex) {
+      const num = dafIndex + 1;
+      const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+      const tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
+      const hundreds = ['', 'ק', 'ר'];
+
+      const h = Math.floor(num / 100);
+      const remAfterH = num % 100;
+      const t = Math.floor(remAfterH / 10);
+      const o = remAfterH % 10;
+
+      let letters = '';
+      if (h > 0) letters += hundreds[h];
+
+      if (remAfterH === 15) {
+        letters += 'טו';
+      } else if (remAfterH === 16) {
+        letters += 'טז';
+      } else {
+        if (t > 0) letters += tens[t];
+        if (o > 0) letters += ones[o];
+      }
+
+      if (letters.length === 1) {
+        return letters + '׳';
+      }
+      return letters.slice(0, -1) + '״' + letters.slice(-1);
+    }
+
+    function dafLabel(masechetId, dafIndex) {
+      const m = MASECHTOT.find(item => item.id === masechetId);
+      return dafIndexToHebrew(dafIndex + ((m && m.start) || 2) - 2);
+    }
+
+    function getDayKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // נתונים מגרסה קודמת: מי שסיים את תמיד (8 דפים אז) נשאר מסיים (9 דפים כעת)
+    function migrateState(data) {
+      const result = {
+        version: 2,
+        done: data.done || {},
+        inProgress: data.inProgress || null,
+        lastActivity: data.lastActivity || null
+      };
+      const tamid = result.done.tamid;
+      if (!data.version && tamid && [1, 2, 3, 4, 5, 6, 7, 8].every(i => tamid[i])) {
+        tamid[9] = tamid[8];
+        const last = result.lastActivity;
+        if (last && last.masechetId === 'tamid' && last.dafIndex === 8) last.dafIndex = 9;
+      }
+      return result;
+    }
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return migrateState(JSON.parse(raw));
+        }
+      } catch (e) {
+        console.warn('Could not read saved state:', e);
+      }
+      return migrateState({ version: 2 });
+    }
+
+    let state = loadInitialState();
+    let activeMasechetId = 'berakhot';
+    let activeSeder = 'הכל';
+    let searchQuery = '';
+    let contextTarget = null;
+    let pendingNextMasechetId = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('שגיאה בשמירה המקומית');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function isDafDone(masechetId, dafIndex) {
+      return Boolean(state.done[masechetId] && state.done[masechetId][dafIndex]);
+    }
+
+    function isDafInProgress(masechetId, dafIndex) {
+      return Boolean(
+        state.inProgress &&
+        state.inProgress.masechetId === masechetId &&
+        state.inProgress.dafIndex === dafIndex
+      );
+    }
+
+    function getMasechetDoneCount(masechet) {
+      const map = state.done[masechet.id];
+      if (!map) return 0;
+      let count = 0;
+      for (let i = 1; i <= masechet.pages; i++) {
+        if (map[i]) count++;
+      }
+      return count;
+    }
+
+    function getTotalDoneCount() {
+      let total = 0;
+      for (const m of MASECHTOT) {
+        total += getMasechetDoneCount(m);
+      }
+      for (const [a, b] of SHARED_DAPIM) {
+        const doneA = isDafDone(...a);
+        const doneB = isDafDone(...b);
+        total -= doneA + doneB - (doneA && doneB);
+      }
+      return total;
+    }
+
+    function getCompletedMasechtotCount() {
+      return MASECHTOT.filter(m => getMasechetDoneCount(m) === m.pages).length;
+    }
+
+    function computePaceStats() {
+      const now = Date.now();
+      const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
+      const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
+      const daySet = new Set();
+
+      let weekly = 0;
+      let monthly = 0;
+
+      for (const mId of Object.keys(state.done)) {
+        const dMap = state.done[mId];
+        for (const dIdx of Object.keys(dMap)) {
+          const ts = dMap[dIdx];
+          if (typeof ts === 'number') {
+            if (ts >= sevenDaysAgo) weekly++;
+            if (ts >= thirtyDaysAgo) monthly++;
+            daySet.add(getDayKey(new Date(ts)));
+          }
+        }
+      }
+
+      // דף מפוצל נספר פעם אחת, ורק כשנלמד בשתי המסכתות (לפי הסימון המאוחר)
+      for (const pair of SHARED_DAPIM) {
+        const [tsA, tsB] = pair.map(([mId, i]) => state.done[mId] && state.done[mId][i]);
+        for (const ts of [tsA, tsB]) {
+          if (ts >= sevenDaysAgo) weekly--;
+          if (ts >= thirtyDaysAgo) monthly--;
+        }
+        if (tsA && tsB) {
+          const ts = Math.max(tsA, tsB);
+          if (ts >= sevenDaysAgo) weekly++;
+          if (ts >= thirtyDaysAgo) monthly++;
+        }
+      }
+
+      let streak = 0;
+      const cursor = new Date();
+      if (!daySet.has(getDayKey(cursor))) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (daySet.has(getDayKey(cursor))) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      return { weekly, monthly, streak };
+    }
+
+    function resolveCurrentSpot() {
+      if (state.inProgress) {
+        const m = MASECHTOT.find(item => item.id === state.inProgress.masechetId);
+        if (m && state.inProgress.dafIndex >= 1 && state.inProgress.dafIndex <= m.pages) {
+          return {
+            masechetId: m.id,
+            dafIndex: state.inProgress.dafIndex,
+            badge: 'באמצע לימוד',
+            description: `מסכת ${m.name} • דף ${dafLabel(m.id, state.inProgress.dafIndex)}`,
+            sub: 'מסומן כ״באמצע לימוד״'
+          };
+        }
+      }
+
+      if (state.lastActivity) {
+        const mIdx = MASECHTOT.findIndex(item => item.id === state.lastActivity.masechetId);
+        if (mIdx !== -1) {
+          const m = MASECHTOT[mIdx];
+          const nextDaf = state.lastActivity.dafIndex + 1;
+          if (nextDaf <= m.pages) {
+            return {
+              masechetId: m.id,
+              dafIndex: nextDaf,
+              badge: 'הדף הבא',
+              description: `מסכת ${m.name} • דף ${dafLabel(m.id, nextDaf)}`,
+              sub: `האחרון שסומן: דף ${dafLabel(m.id, state.lastActivity.dafIndex)}`
+            };
+          } else if (mIdx + 1 < MASECHTOT.length) {
+            const nextM = MASECHTOT[mIdx + 1];
+            return {
+              masechetId: nextM.id,
+              dafIndex: 1,
+              badge: 'מסכת חדשה',
+              description: `מסכת ${nextM.name} • דף ${dafLabel(nextM.id, 1)}`,
+              sub: `הושלמה מסכת ${m.name}`
+            };
+          }
+        }
+      }
+
+      for (const m of MASECHTOT) {
+        const doneMap = state.done[m.id] || {};
+        for (let i = 1; i <= m.pages; i++) {
+          if (!doneMap[i]) {
+            return {
+              masechetId: m.id,
+              dafIndex: i,
+              badge: 'המשך לימוד',
+              description: `מסכת ${m.name} • דף ${dafLabel(m.id, i)}`,
+              sub: `נלמדו ${getMasechetDoneCount(m)} מתוך ${m.pages} במסכת`
+            };
+          }
+        }
+      }
+
+      return {
+        masechetId: 'berakhot',
+        dafIndex: 1,
+        badge: 'סיום הש״ס',
+        description: 'כל הש״ס הושלם!',
+        sub: '2,711 מתוך 2,711 דפים'
+      };
+    }
+
+    function setDafDone(masechetId, dafIndex, shouldBeDone, opts = {}) {
+      if (!state.done[masechetId]) state.done[masechetId] = {};
+      const m = MASECHTOT.find(item => item.id === masechetId);
+      const wasCompleted = m && getMasechetDoneCount(m) === m.pages;
+
+      if (shouldBeDone) {
+        state.done[masechetId][dafIndex] = opts.timestamp || Date.now();
+        if (state.inProgress && state.inProgress.masechetId === masechetId && state.inProgress.dafIndex === dafIndex) {
+          state.inProgress = null;
+        }
+        if (!opts.skipLastActivity) {
+          state.lastActivity = { masechetId, dafIndex, timestamp: Date.now() };
+        }
+      } else {
+        delete state.done[masechetId][dafIndex];
+      }
+
+      saveState();
+
+      if (!opts.silent) {
+        renderAll();
+        if (m && !wasCompleted && getMasechetDoneCount(m) === m.pages) {
+          triggerMasechetCelebration(m);
+        }
+      }
+    }
+
+    function setDafInProgress(masechetId, dafIndex) {
+      const same = isDafInProgress(masechetId, dafIndex);
+      if (same) {
+        state.inProgress = null;
+        showToast('הוסר סימון ״באמצע לימוד״');
+      } else {
+        state.inProgress = { masechetId, dafIndex };
+        if (isDafDone(masechetId, dafIndex)) {
+          delete state.done[masechetId][dafIndex];
+        }
+        const m = MASECHTOT.find(item => item.id === masechetId);
+        showToast(`באמצע לימוד: ${m.name} דף ${dafLabel(masechetId, dafIndex)}`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function markUpToDaf(masechetId, targetDafIndex) {
+      const m = MASECHTOT.find(item => item.id === masechetId);
+      if (!m) return;
+      const wasCompleted = getMasechetDoneCount(m) === m.pages;
+      const now = Date.now();
+
+      for (let i = 1; i <= targetDafIndex; i++) {
+        setDafDone(masechetId, i, true, { timestamp: now, skipLastActivity: true, silent: true });
+      }
+      state.lastActivity = { masechetId, dafIndex: targetDafIndex, timestamp: now };
+      if (state.inProgress && state.inProgress.masechetId === masechetId && state.inProgress.dafIndex <= targetDafIndex) {
+        state.inProgress = null;
+      }
+      saveState();
+      renderAll();
+      showToast(`סומנו ${dafLabel(m.id, 1)}–${dafLabel(m.id, targetDafIndex)} ב${m.name}`);
+
+      if (!wasCompleted && getMasechetDoneCount(m) === m.pages) {
+        triggerMasechetCelebration(m);
+      }
+    }
+
+    function toggleWholeMasechet(masechetId) {
+      const m = MASECHTOT.find(item => item.id === masechetId);
+      if (!m) return;
+      const doneCount = getMasechetDoneCount(m);
+      const allDone = doneCount === m.pages;
+
+      if (allDone) {
+        state.done[m.id] = {};
+        if (state.inProgress && state.inProgress.masechetId === m.id) {
+          state.inProgress = null;
+        }
+        saveState();
+        renderAll();
+        showToast(`בוטל סימון מסכת ${m.name}`);
+      } else {
+        const now = Date.now();
+        state.done[m.id] = {};
+        for (let i = 1; i <= m.pages; i++) {
+          state.done[m.id][i] = now;
+        }
+        state.lastActivity = { masechetId: m.id, dafIndex: m.pages, timestamp: now };
+        if (state.inProgress && state.inProgress.masechetId === m.id) {
+          state.inProgress = null;
+        }
+        saveState();
+        renderAll();
+        triggerMasechetCelebration(m);
+      }
+    }
+
+    function markUpToCurrentMasechet() {
+      const idx = MASECHTOT.findIndex(m => m.id === activeMasechetId);
+      if (idx <= 0) {
+        showToast('אתה כבר בברכות');
+        return;
+      }
+      const targetM = MASECHTOT[idx];
+      const ok = confirm(`לסמן את כל ${idx} המסכתות שלפני "${targetM.name}" כנלמדות?`);
+      if (!ok) return;
+
+      const now = Date.now();
+      for (let i = 0; i < idx; i++) {
+        const m = MASECHTOT[i];
+        state.done[m.id] = {};
+        for (let d = 1; d <= m.pages; d++) {
+          state.done[m.id][d] = now;
+        }
+      }
+      saveState();
+      renderAll();
+      showToast(`סומנו ${idx} מסכתות עד ${targetM.name}`);
+    }
+
+    function getNextMasechetId(currentId) {
+      const idx = MASECHTOT.findIndex(m => m.id === currentId);
+      return (idx !== -1 && idx + 1 < MASECHTOT.length) ? MASECHTOT[idx + 1].id : null;
+    }
+
+    function getPrevMasechetId(currentId) {
+      const idx = MASECHTOT.findIndex(m => m.id === currentId);
+      return idx > 0 ? MASECHTOT[idx - 1].id : null;
+    }
+
+    function scrollTileIntoScrollWindow(dafIndex) {
+      const scrollWin = document.getElementById('dafScrollWindow');
+      const tile = scrollWin.querySelector(`.daf-tile[data-daf="${dafIndex}"]`);
+      if (tile && scrollWin) {
+        const targetTop = tile.offsetTop - scrollWin.clientHeight / 2 + tile.clientHeight / 2;
+        scrollWin.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        tile.classList.add('pop-anim');
+        setTimeout(() => tile.classList.remove('pop-anim'), 360);
+      }
+    }
+
+    function selectMasechet(masechetId, scrollToDafIndex = null, animateSheet = true) {
+      const m = MASECHTOT.find(item => item.id === masechetId);
+      if (!m) return;
+      activeMasechetId = m.id;
+
+      if (!searchQuery && activeSeder !== 'הכל' && activeSeder !== m.seder) {
+        activeSeder = 'הכל';
+      }
+
+      if (animateSheet) {
+        const sheet = document.getElementById('masechetSheet');
+        sheet.style.animation = 'none';
+        void sheet.offsetWidth;
+        sheet.style.animation = 'sheetEnter 0.26s var(--ease-out)';
+      }
+
+      renderAll();
+
+      if (scrollToDafIndex) {
+        requestAnimationFrame(() => scrollTileIntoScrollWindow(scrollToDafIndex));
+      } else {
+        document.getElementById('dafScrollWindow').scrollTop = 0;
+      }
+    }
+
+    function renderSheet() {
+      const m = MASECHTOT.find(item => item.id === activeMasechetId) || MASECHTOT[0];
+      const doneCount = getMasechetDoneCount(m);
+      const lastDafHebrew = dafLabel(m.id, m.pages);
+
+      document.getElementById('sheetSeder').textContent = `סדר ${m.seder}`;
+      document.getElementById('sheetTitle').textContent = `מסכת ${m.name}`;
+      document.getElementById('sheetMeta').textContent = `${dafLabel(m.id, 1)}–${lastDafHebrew} • ${m.pages} דפים`;
+
+      const wholeBtn = document.getElementById('toggleWholeMasechetBtn');
+      wholeBtn.innerHTML = doneCount === m.pages
+        ? '<span>↺</span> <span>בטל מסכת שלמה</span>'
+        : '<span>✓</span> <span>סמן מסכת שלמה</span>';
+
+      let nextTargetIdx = null;
+      for (let i = 1; i <= m.pages; i++) {
+        if (!isDafDone(m.id, i) && !isDafInProgress(m.id, i)) {
+          nextTargetIdx = i;
+          break;
+        }
+      }
+
+      const grid = document.getElementById('dafGrid');
+      grid.innerHTML = '';
+
+      for (let i = 1; i <= m.pages; i++) {
+        const done = isDafDone(m.id, i);
+        const inProg = isDafInProgress(m.id, i);
+        const heb = dafLabel(m.id, i);
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.dataset.daf = String(i);
+        tile.className = 'daf-tile';
+        if (done) tile.classList.add('is-done');
+        if (inProg) tile.classList.add('is-progress');
+        if (!done && !inProg && i === nextTargetIdx) tile.classList.add('is-next-target');
+
+        const statusSymbol = inProg ? '📖' : done ? '✓' : '';
+        tile.setAttribute('aria-label', `דף ${heb}, ${inProg ? 'באמצע לימוד' : done ? 'נלמד' : 'טרם נלמד'}`);
+
+        tile.innerHTML = `
+          <span class="daf-status-icon" aria-hidden="true">${statusSymbol}</span>
+          <span class="daf-hebrew">${heb}</span>
+          <span class="daf-num tabular">${i + (m.start || 2) - 1}</span>
+        `;
+
+        attachTileInteractions(tile, m.id, i);
+        grid.appendChild(tile);
+      }
+
+      const prevId = getPrevMasechetId(m.id);
+      const nextId = getNextMasechetId(m.id);
+      const prevBtn = document.getElementById('prevMasechetBtn');
+      const nextBtn = document.getElementById('nextMasechetBtn');
+
+      prevBtn.disabled = !prevId;
+      prevBtn.style.opacity = prevId ? '1' : '0.45';
+      prevBtn.style.pointerEvents = prevId ? 'auto' : 'none';
+
+      nextBtn.disabled = !nextId;
+      nextBtn.style.opacity = nextId ? '1' : '0.45';
+      nextBtn.style.pointerEvents = nextId ? 'auto' : 'none';
+
+      document.getElementById('footerProgressText').textContent =
+        `${doneCount} / ${m.pages} נלמדו (נותרו ${m.pages - doneCount})`;
+    }
+
+    function renderDrawer() {
+      const spot = resolveCurrentSpot();
+      document.getElementById('drawerSpotTitle').textContent = spot.description;
+      document.getElementById('drawerSpotSub').textContent = `${spot.sub} • ${spot.badge}`;
+
+      const pillsEl = document.getElementById('sederPills');
+      pillsEl.innerHTML = '';
+      SEDARIM.forEach(seder => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `seder-pill ${activeSeder === seder ? 'active' : ''}`;
+        b.textContent = seder === 'הכל' ? 'הכל' : seder;
+        b.addEventListener('click', () => {
+          activeSeder = seder;
+          renderDrawer();
+        });
+        pillsEl.appendChild(b);
+      });
+
+      const listEl = document.getElementById('drawerMasechetList');
+      listEl.innerHTML = '';
+      const q = searchQuery.trim();
+
+      const filtered = MASECHTOT.filter(m => {
+        const matchesSeder = activeSeder === 'הכל' || m.seder === activeSeder || q.length > 0;
+        const matchesSearch = !q || m.name.includes(q) || m.seder.includes(q);
+        return matchesSeder && matchesSearch;
+      });
+
+      filtered.forEach(m => {
+        const done = getMasechetDoneCount(m);
+        const isDoneAll = done === m.pages;
+        const isPartial = done > 0 && !isDoneAll;
+        const isActive = m.id === activeMasechetId;
+
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = `drawer-masechet-item ${isActive ? 'active' : ''} ${isDoneAll ? 'completed' : ''}`;
+        const dotClass = isDoneAll ? 'done' : isPartial ? 'partial' : '';
+
+        item.innerHTML = `
+          <span class="item-left">
+            <span class="chip-dot ${dotClass}"></span>
+            <span>${m.name}</span>
+          </span>
+          <span class="item-meta tabular">${done}/${m.pages} • ${m.seder}</span>
+        `;
+
+        item.addEventListener('click', () => {
+          closeDrawer();
+          selectMasechet(m.id, null, true);
+        });
+
+        listEl.appendChild(item);
+      });
+    }
+
+    function renderJourneyModal() {
+      const spot = resolveCurrentSpot();
+      document.getElementById('modalSpotTitle').textContent = spot.description;
+      document.getElementById('modalSpotSub').textContent = `${spot.sub} • ${spot.badge}`;
+
+      const currentM = MASECHTOT.find(m => m.id === activeMasechetId) || MASECHTOT[0];
+      const mDone = getMasechetDoneCount(currentM);
+      const mRem = currentM.pages - mDone;
+      const mPct = Math.round((mDone / currentM.pages) * 100);
+
+      document.getElementById('modalMasechetPct').textContent = `${mPct}%`;
+      document.getElementById('modalMasechetCounts').textContent = `${mDone} / ${currentM.pages}`;
+      document.getElementById('modalMasechetRem').textContent = `נותרו ${mRem} דפים ב${currentM.name}`;
+      document.getElementById('modalMasechetBar').style.width = `${mPct}%`;
+
+      const shasDone = getTotalDoneCount();
+      const shasRem = TOTAL_SHAS_PAGES - shasDone;
+      const shasPct = ((shasDone / TOTAL_SHAS_PAGES) * 100).toFixed(1);
+      const completedMasechtot = getCompletedMasechtotCount();
+
+      document.getElementById('modalShasPct').textContent = `${shasPct}%`;
+      document.getElementById('modalShasCounts').textContent = `${shasDone.toLocaleString('he-IL')} / ${TOTAL_SHAS_PAGES.toLocaleString('he-IL')}`;
+      document.getElementById('modalShasRem').textContent = `נותרו ${shasRem.toLocaleString('he-IL')} דפים • ${completedMasechtot}/${MASECHTOT.length} מסכתות`;
+      document.getElementById('modalShasBar').style.width = `${shasPct}%`;
+
+      const pace = computePaceStats();
+      document.getElementById('modalStreak').textContent = `🔥 ${pace.streak} ${pace.streak === 1 ? 'יום' : 'ימים'}`;
+      document.getElementById('modalWeekly').textContent = `${pace.weekly} דפים השבוע`;
+      document.getElementById('modalMonthly').textContent = `${pace.monthly} דפים ב-30 הימים האחרונים`;
+    }
+
+    function renderAll() {
+      renderSheet();
+      renderDrawer();
+      renderJourneyModal();
+    }
+
+    function attachTileInteractions(tile, masechetId, dafIndex) {
+      let pressTimer = null;
+      let longPressTriggered = false;
+
+      const startLongPress = () => {
+        longPressTriggered = false;
+        tile.classList.add('pressing');
+        pressTimer = setTimeout(() => {
+          longPressTriggered = true;
+          tile.classList.remove('pressing');
+          openContextMenu(tile, masechetId, dafIndex);
+        }, 440);
+      };
+
+      const cancelLongPress = () => {
+        clearTimeout(pressTimer);
+        tile.classList.remove('pressing');
+      };
+
+      tile.addEventListener('pointerdown', (e) => {
+        if (e.button === 2) return;
+        startLongPress();
+      });
+      tile.addEventListener('pointerup', cancelLongPress);
+      tile.addEventListener('pointerleave', cancelLongPress);
+      tile.addEventListener('pointercancel', cancelLongPress);
+
+      tile.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        cancelLongPress();
+        openContextMenu(tile, masechetId, dafIndex);
+      });
+
+      tile.addEventListener('click', () => {
+        if (longPressTriggered) {
+          longPressTriggered = false;
+          return;
+        }
+        const currentlyDone = isDafDone(masechetId, dafIndex);
+        setDafDone(masechetId, dafIndex, !currentlyDone);
+        requestAnimationFrame(() => {
+          const updated = document.querySelector(`.daf-tile[data-daf="${dafIndex}"]`);
+          if (updated) {
+            updated.classList.add('pop-anim');
+            setTimeout(() => updated.classList.remove('pop-anim'), 340);
+          }
+        });
+      });
+    }
+
+    /* Drawer & Popover Controls */
+    function openDrawer() {
+      closeOptionsMenu();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('sideDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('sideDrawer').classList.remove('open');
+    }
+
+    function toggleOptionsMenu(anchorBtn) {
+      const menu = document.getElementById('optionsMenu');
+      const isOpen = menu.classList.contains('open');
+      closeContextMenu();
+      if (isOpen) {
+        menu.classList.remove('open');
+        return;
+      }
+      const rect = anchorBtn.getBoundingClientRect();
+      const menuW = 244;
+      let left = rect.left;
+      if (left < 12) left = 12;
+      if (left + menuW > window.innerWidth - 12) left = window.innerWidth - menuW - 12;
+      menu.style.left = `${left}px`;
+      menu.style.top = `${rect.bottom + 6}px`;
+      menu.classList.add('open');
+    }
+
+    function closeOptionsMenu() {
+      document.getElementById('optionsMenu').classList.remove('open');
+    }
+
+    function openContextMenu(anchorEl, masechetId, dafIndex) {
+      const m = MASECHTOT.find(item => item.id === masechetId);
+      if (!m) return;
+      closeOptionsMenu();
+      contextTarget = { masechetId, dafIndex };
+
+      const heb = dafLabel(masechetId, dafIndex);
+      document.getElementById('contextHeader').textContent = `מסכת ${m.name} • דף ${heb}`;
+
+      const inProg = isDafInProgress(masechetId, dafIndex);
+      const done = isDafDone(masechetId, dafIndex);
+
+      document.getElementById('ctxProgressLabel').textContent =
+        inProg ? 'הסר ״באמצע לימוד״' : 'סמן כ״באמצע לימוד״';
+      document.getElementById('ctxDoneLabel').textContent =
+        done ? 'בטל סימון ״נלמד״' : 'סמן כ״נלמד״';
+
+      const menu = document.getElementById('contextMenu');
+      const backdrop = document.getElementById('contextBackdrop');
+
+      const rect = anchorEl.getBoundingClientRect();
+      const menuW = 252;
+      const menuH = 156;
+
+      let left = rect.left + rect.width / 2 - menuW / 2;
+      left = Math.max(12, Math.min(window.innerWidth - menuW - 12, left));
+
+      let top = rect.bottom + 6;
+      if (top + menuH > window.innerHeight - 12) {
+        top = rect.top - menuH - 6;
+      }
+      top = Math.max(12, top);
+
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+
+      backdrop.classList.add('open');
+      menu.classList.add('open');
+    }
+
+    function closeContextMenu() {
+      document.getElementById('contextBackdrop').classList.remove('open');
+      document.getElementById('contextMenu').classList.remove('open');
+      contextTarget = null;
+    }
+
+    function openJourneyModal() {
+      closeOptionsMenu();
+      renderJourneyModal();
+      document.getElementById('journeyModal').classList.add('open');
+    }
+
+    function closeJourneyModal() {
+      document.getElementById('journeyModal').classList.remove('open');
+    }
+
+    /* Celebration & Confetti */
+    function triggerMasechetCelebration(masechet) {
+      const nextId = getNextMasechetId(masechet.id);
+      const nextM = MASECHTOT.find(item => item.id === nextId);
+      pendingNextMasechetId = nextId;
+
+      document.getElementById('celebrationTitle').textContent = `הדרן עלך מסכת ${masechet.name}!`;
+      document.getElementById('celebrationDesc').textContent = nextM
+        ? `השלמת את כל ${masechet.pages} הדפים של מסכת ${masechet.name}. המסכת הבאה היא מסכת ${nextM.name}.`
+        : `השלמת את מסכת ${masechet.name}! אשריך שזכית.`;
+
+      document.getElementById('goToNextMasechetModalBtn').style.display = nextM ? 'inline-flex' : 'none';
+      document.getElementById('celebrationModal').classList.add('open');
+      launchConfetti();
+    }
+
+    function closeCelebrationModal() {
+      document.getElementById('celebrationModal').classList.remove('open');
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#d97706', '#10b981', '#f59e0b', '#34d399', '#fbbf24'];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        vx: -2 + Math.random() * 4,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: -0.1 + Math.random() * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function step() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeCount = 0;
+
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (frame > 70) p.alpha = Math.max(0, p.alpha - 0.025);
+
+          if (p.y < canvas.height + 20 && p.alpha > 0) {
+            activeCount++;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+
+        if (activeCount > 0 && frame < 170) {
+          requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const isDark = theme === 'dark';
+      document.getElementById('optThemeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('optThemeLabel').textContent = isDark ? 'מצב יום' : 'מצב לילה';
+    }
+
+    function exportBackup() {
+      const payload = {
+        app: 'meseh-bashas',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `shas-progress-${getDayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('קובץ הגיבוי הורד');
+    }
+
+    function importBackup(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const incoming = parsed.data || parsed;
+          if (!incoming || typeof incoming !== 'object' || typeof incoming.done !== 'object') {
+            throw new Error('Invalid format');
+          }
+          state = migrateState(incoming);
+          saveState();
+          const spot = resolveCurrentSpot();
+          selectMasechet(spot.masechetId, spot.dafIndex, true);
+          showToast('ההתקדמות שוחזרה');
+        } catch (err) {
+          showToast('קובץ גיבוי אינו תקין');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function jumpToCurrentSpot() {
+      const spot = resolveCurrentSpot();
+      closeDrawer();
+      closeJourneyModal();
+      selectMasechet(spot.masechetId, spot.dafIndex, true);
+    }
+
+    function bindEvents() {
+      const savedTheme = localStorage.getItem(THEME_KEY) ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(savedTheme);
+
+      // Drawer
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.getElementById('drawerJumpBtn').addEventListener('click', jumpToCurrentSpot);
+
+      // Journey popup
+      document.getElementById('openJourneyBtn').addEventListener('click', openJourneyModal);
+      document.getElementById('closeJourneyBtn').addEventListener('click', closeJourneyModal);
+      document.getElementById('dismissJourneyBtn').addEventListener('click', closeJourneyModal);
+      document.getElementById('modalJumpBtn').addEventListener('click', jumpToCurrentSpot);
+      document.getElementById('journeyModal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeJourneyModal();
+      });
+
+      // Options menu
+      document.getElementById('openOptionsBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleOptionsMenu(e.currentTarget);
+      });
+
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('optionsMenu');
+        const btn = document.getElementById('openOptionsBtn');
+        if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
+          closeOptionsMenu();
+        }
+      });
+
+      document.getElementById('optMarkUpToMasechet').addEventListener('click', () => {
+        closeOptionsMenu();
+        markUpToCurrentMasechet();
+      });
+
+      document.getElementById('optToggleTheme').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+        closeOptionsMenu();
+      });
+
+      document.getElementById('optExport').addEventListener('click', () => {
+        closeOptionsMenu();
+        exportBackup();
+      });
+
+      document.getElementById('optImport').addEventListener('click', () => {
+        closeOptionsMenu();
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) importBackup(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('optReset').addEventListener('click', () => {
+        closeOptionsMenu();
+        const ok = confirm('לאפס את כל ההתקדמות בש״ס?');
+        if (!ok) return;
+        state = migrateState({ version: 2 });
+        saveState();
+        activeMasechetId = 'berakhot';
+        renderAll();
+        showToast('הנתונים אופסו');
+      });
+
+      // Search
+      document.getElementById('masechetSearch').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderDrawer();
+      });
+
+      // Whole masechet toggle
+      document.getElementById('toggleWholeMasechetBtn').addEventListener('click', () => {
+        toggleWholeMasechet(activeMasechetId);
+      });
+
+      // Prev / Next masechet
+      document.getElementById('prevMasechetBtn').addEventListener('click', () => {
+        const prevId = getPrevMasechetId(activeMasechetId);
+        if (prevId) selectMasechet(prevId, null, true);
+      });
+
+      document.getElementById('nextMasechetBtn').addEventListener('click', () => {
+        const nextId = getNextMasechetId(activeMasechetId);
+        if (nextId) selectMasechet(nextId, null, true);
+      });
+
+      // Daf context menu
+      document.getElementById('contextBackdrop').addEventListener('click', closeContextMenu);
+      document.getElementById('ctxToggleProgress').addEventListener('click', () => {
+        if (!contextTarget) return;
+        const { masechetId, dafIndex } = contextTarget;
+        closeContextMenu();
+        setDafInProgress(masechetId, dafIndex);
+      });
+      document.getElementById('ctxToggleDone').addEventListener('click', () => {
+        if (!contextTarget) return;
+        const { masechetId, dafIndex } = contextTarget;
+        const shouldBeDone = !isDafDone(masechetId, dafIndex);
+        closeContextMenu();
+        setDafDone(masechetId, dafIndex, shouldBeDone);
+      });
+      document.getElementById('ctxMarkUpToHere').addEventListener('click', () => {
+        if (!contextTarget) return;
+        const { masechetId, dafIndex } = contextTarget;
+        closeContextMenu();
+        markUpToDaf(masechetId, dafIndex);
+      });
+
+      // Celebration modal
+      document.getElementById('closeCelebrationBtn').addEventListener('click', closeCelebrationModal);
+      document.getElementById('goToNextMasechetModalBtn').addEventListener('click', () => {
+        const targetId = pendingNextMasechetId;
+        closeCelebrationModal();
+        if (targetId) selectMasechet(targetId, 1, true);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeOptionsMenu();
+          closeContextMenu();
+          closeJourneyModal();
+          closeCelebrationModal();
+        }
+      });
+    }
+
+    // Boot
+    bindEvents();
+    const initialSpot = resolveCurrentSpot();
+    activeMasechetId = initialSpot.masechetId;
+    renderAll();
+
+    if (state.inProgress || state.lastActivity) {
+      requestAnimationFrame(() => scrollTileIntoScrollWindow(initialSpot.dafIndex));
+    }
+
+    // Open Journey popup automatically on load so user sees stats + current spot with an X to close
+    openJourneyModal();
+  </script>
+</body>
+</html>
